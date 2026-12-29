@@ -20,11 +20,20 @@ const noteSchema = new mongoose.Schema({
 const Note = mongoose.model('Note', noteSchema)
 
 const note = new Note({
-  content: 'HTML is easy',
-  important: true,
+  content: 'Java is so old school, I prefer JavaScript',
+  important: false,
 })
 
+/*
 note.save().then(result => {
   console.log('note saved!')
+  mongoose.connection.close()
+})
+*/
+
+Note.find({}).then(result => {
+  result.forEach(note => {
+    console.log(note)
+  })  
   mongoose.connection.close()
 })
