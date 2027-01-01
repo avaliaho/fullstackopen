@@ -16,8 +16,14 @@ mongoose.connect(url, { family: 4 })
     })
 
 const noteSchema = new mongoose.Schema({
-    content: String,
-    important: Boolean,
+    content: {
+        type: String,
+        minlength: 5,
+        required: true
+    },
+    important: {
+        type: Boolean
+    }
 })
 
 noteSchema.set('toJSON', {

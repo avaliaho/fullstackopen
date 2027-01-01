@@ -78,6 +78,13 @@ const App = () => {
           setNotification(null)
         }, 5000)
       })
+      .catch((error) => {
+        setNotification(error.response.data.error)
+        setNotificationColor('red')
+        setTimeout(() => {
+            setNotification(null)
+          }, 5000)
+      })
     }
   
 
